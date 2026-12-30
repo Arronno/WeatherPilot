@@ -1,5 +1,6 @@
 import httpx
 
+
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 
 
@@ -14,8 +15,10 @@ def get_location(location: str) -> dict:
         params={"name": location, "count": 1, "language": "en"},
         timeout=10.0,
     )
+    # Raise HTTPStatusError for non-2xx responses before parsing the body.
     response.raise_for_status()
 
+    # Open-Meteo can return HTTP 200 with no matching locations.
     results = response.json().get("results", [])
     if not results:
         raise ValueError(f"No location found for {location!r}.")
