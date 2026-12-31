@@ -9,3 +9,16 @@ dependencies = [
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.5",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+lines-between-types = 1
+length-sort-straight = true
